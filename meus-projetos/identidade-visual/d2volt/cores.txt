@@ -1,0 +1,4 @@
+cor 1 : #feb918
+cor 2 : #1b1b1b
+cor 3 : #616161
+cor 4 : #f5f5f5

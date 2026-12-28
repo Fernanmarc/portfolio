@@ -1,0 +1,151 @@
+Listagem de caminhos de pasta para o volume WinToHDD
+O n£mero de s‚rie do volume ‚ 0000001A 0000:12CF
+C:\USERS\FERNA\DESKTOP\PORTFOLIO\MEUS-PROJETOS
++---desenvolvimento
++---design
+|   +---aurea
+|   |       aurea-1.jpg
+|   |       aurea-2.jpg
+|   |       aurea-3.png
+|   |       aurea-4.jpg
+|   |       aurea-5-1.mp4
+|   |       aurea-5-2.jpg
+|   |       aurea-5-3.mp4
+|   |       aurea-5-4.jpg
+|   |       aurea-5-5.mp4
+|   |       aurea-5-6.jpg
+|   |       aurea-5-7.jpg
+|   |       
+|   +---crianca-do-meu-jeito
+|   |       crianca-mj-1.png
+|   |       crianca-mj-2.png
+|   |       crianca-mj-3.png
+|   |       crianca-mj-4.png
+|   |       crianca-mj-banner-1.png
+|   |       crianca-mj-banner-2.png
+|   |       crianca-mj-banner-3.png
+|   |       crianca-mj-banner-4.png
+|   |       crianca-mj-banner-5.png
+|   |       crianca-mj-banner-6.png
+|   |       
+|   +---dev-na-gringa
+|   |       dev-na-gringa-1.jpg
+|   |       dev-na-gringa-2.jpg
+|   |       dev-na-gringa-3.jpg
+|   |       dev-na-gringa-4.jpg
+|   |       dev-na-gringa-5.jpg
+|   |       dev-na-gringa-6.jpg
+|   |       
+|   \---vici
+|           vici-1.png
+|           vici-2.png
+|           vici-3.png
+|           vici-4.png
+|           vici-5.png
+|           vici-6.png
+|           
++---identidade-visual
+|   +---barnno
+|   |       barnno-1.jpg
+|   |       barnno-2.jpg
+|   |       barnno-3.jpg
+|   |       barnno-4.jpg
+|   |       barnno-5.jpg
+|   |       barnno-6.jpg
+|   |       barnno-7-1.png
+|   |       barnno-7-2.jpg
+|   |       barnno-7-3.png
+|   |       cores.txt
+|   |       logo.png
+|   |       
+|   +---best-shape
+|   |       best-shape-1.jpg
+|   |       best-shape-2.jpg
+|   |       best-shape-3.jpg
+|   |       best-shape-4.jpg
+|   |       best-shape-5.jpg
+|   |       best-shape-6.jpg
+|   |       best-shape-7.jpg
+|   |       best-shape-8.jpg
+|   |       best-shape-9.jpg
+|   |       cores.txt
+|   |       logo.svg
+|   |       
+|   +---d2volt
+|   |       Apresenta‡Æo.pdf
+|   |       cores.txt
+|   |       d2volt-1.jpg
+|   |       d2volt-2.jpg
+|   |       d2volt-3.jpg
+|   |       d2volt-4.jpg
+|   |       d2volt-5.jpg
+|   |       d2volt-6.jpg
+|   |       d2volt-7.jpg
+|   |       d2volt-8.jpg
+|   |       d2volt-9.jpg
+|   |       logo.png
+|   |       
+|   +---super-games
+|   |       cores.jpg
+|   |       cores.txt
+|   |       logo.png
+|   |       super-games-1.jpg
+|   |       super-games-2.jpg
+|   |       super-games-3.jpg
+|   |       super-games-4.jpg
+|   |       super-games-5.jpg
+|   |       super-games-6.jpg
+|   |       super-games-7.jpg
+|   |       super-games-8.jpg
+|   |       super-games-9.jpg
+|   |       
+|   \---veritas
+|           Apresenta‡Æo_Veritas_v1.pdf
+|           cores.txt
+|           logo.png
+|           veritas-1.jpg
+|           veritas-2.jpg
+|           veritas-3.jpg
+|           veritas-4.jpg
+|           veritas-5.jpg
+|           veritas-6.jpg
+|           
+\---motion-design
+    +---comercial-30s
+    |       comercial-1.mp4
+    |       comercial-10.mp4
+    |       comercial-2.mp4
+    |       comercial-3.mp4
+    |       comercial-4.mp4
+    |       comercial-6.mp4
+    |       comercial-7.mp4
+    |       comercial-8.mp4
+    |       comercial-9.mp4
+    |       
+    +---comercial-l
+    |       comercial-l-1.mp4
+    |       comercial-l-10.mp4
+    |       comercial-l-11.mp4
+    |       comercial-l-12.mp4
+    |       comercial-l-2.mp4
+    |       comercial-l-3.mp4
+    |       comercial-l-4.mp4
+    |       comercial-l-5.mp4
+    |       comercial-l-6.mp4
+    |       comercial-l-7.mp4
+    |       comercial-l-8.mp4
+    |       comercial-l-9.mp4
+    |       
+    +---spots
+    |       spots-1.mp4
+    |       spots-2.mp4
+    |       spots-3.mp4
+    |       spots-4.mp4
+    |       spots-5.mp4
+    |       spots-6.mp4
+    |       spots-7.mp4
+    |       
+    \---stories
+            storie-1.mp4
+            storie-2.mp4
+            
