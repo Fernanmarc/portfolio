@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Caderno Disco</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+/* =========================
+   BASE
+========================= */
+
+.banner-box {
+  width: 100%;
+  max-height: 500px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.banner-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.highlight-text {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.highlight-text span {
+  color: #212121;
+  /* background: linear-gradient(transparent 60%, #ffc4000d 60%); */
+  padding: 0 20px;
+  border-bottom: 2px solid #21212182;
+}
+
+.sub-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #212121;
+}
+
+.descricao {
+  font-size: 1.3rem;
+  color: #212121;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.title-trio {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: #212121;
+}
+
+.text-trio {
+  font-size: 1rem;
+  color: #212121;
+}
+
+.b-img{
+  border-radius: 8px;
+}
+
+/* =========================
+   PURPLE BOX
+========================= */
+
+.purple-box {
+  background-color: transparent;
+  border: 1px solid #21212182;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.media-box {
+  width: 100%;
+  height: 100%;
+}
+
+.media-box img,
+.media-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pb-title-text {
+  font-size: 2.5rem;
+  color: #212121;
+}
+
+.pb-desc-text {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: #212121;
+  padding-right: 6rem;
+}
+
+/* =========================
+   PRODUTOS
+========================= */
+
+.product-card {
+  border: 1px solid #21212182;
+  border-radius: 8px;
+  text-align: center;
+  padding: 20px;
+  height: 100%;
+}
+
+.product-card img {
+  max-width: 80%;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.product-type {
+  font-size: 12px;
+  color: #21212182;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.product-title {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.product-divider {
+  width: 200px;
+  height: 2px;
+  background-color: #212121;
+  margin: 12px auto 18px;
+  border: none;
+}
+
+.btn-comprar {
+  background-color: #212121;
+  color: #fff;
+  border-radius: 20px;
+  padding: 8px 40px;
+  transition: 0.3s;
+}
+
+.btn-comprar:hover {
+  border: 2px solid #212121;
+  background-color: transparent;
+  color: #000;
+}
+
+/* =========================
+   MEDIA QUERIES
+========================= */
+
+@media (max-width: 1200px) {
+  .pb-title-text {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .highlight-text {
+    font-size: 2.4rem;
+  }
+
+  .sub-title {
+    font-size: 1.3rem;
+  }
+
+  .descricao {
+    font-size: 1.1rem;
+    padding: 0px 100px;
+  }
+
+  .pb-desc-text {
+    font-size: 1.1rem;
+    padding-right: 2rem;
+  }
+
+  .media-box {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 756px) {
+  .descricao {
+    padding: 0px;
+  }
+}
+
+@media (max-width: 576px) {
+  .highlight-text {
+    font-size: 1.8rem;
+  }
+
+  .highlight-text span {
+    padding: 0 10px;
+  }
+
+  .pb-title-text,
+  .pb-desc-text {
+    text-align: center;
+    padding-right: 0;
+  }
+
+  .product-card img {
+    max-width: 65%;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+<section class="my-5">
+  <div class="container">
+    <h1 class="highlight-text text-center">
+      <span>Cadernos de Discos - Spiral</span>
+    </h1>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="container">
+    <div class="banner-box">
+      <img src="./img/banner-principal.png" alt="Banner">
+    </div>
+  </div>
+</section>
+
+<section class="container text-center my-5">
+  <h2 class="sub-title fw-bold">Monte, Desmonte e Reorganize</h2>
+  <p class="descricao mt-3">
+    Um caderno versátil com discos, folhas, elásticos e capas, pensado para unir praticidade, estilo e funcionalidade.
+  </p>
+</section>
+
+<!-- FEATURES -->
+<section class="container my-5">
+  <div class="row g-4">
+    <div class="col-12 col-lg-4 text-center">
+      <img src="./img/card-1.png" class="img-fluid mb-3 b-img">
+      <h5 class="title-trio">Elástico de Fechamento</h5>
+      <p class="text-trio px-5">Seu caderno sempre fechado e seguro, ideal para o dia a dia.</p>
+    </div>
+
+    <div class="col-12 col-lg-4 text-center">
+      <img src="./img/card-2.png" class="img-fluid mb-3 b-img">
+      <h5 class="title-trio">Folhas Destacáveis</h5>
+      <p class="text-trio px-5">Retire e recoloque as folhas sempre que quiser, com total liberdade.</p>
+    </div>
+
+    <div class="col-12 col-lg-4 text-center">
+      <img src="./img/card-3.png" class="img-fluid mb-3 b-img">
+      <h5 class="title-trio">Imprima Trabalhos</h5>
+      <p class="text-trio px-5">Precisa imprimir? Retire a folha, faça a impressão e encaixe novamente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO 1 -->
+<section class="my-5">
+  <div class="container">
+    <div class="purple-box">
+      <div class="row g-0 align-items-center">
+        <div class="col-12 col-lg-6 px-5 py-3 order-1">
+          <h3 class="pb-title-text fw-bold mb-4">
+            Vários Modelos,<br> Infinitas Possibilidades
+          </h3>
+          <p class="pb-desc-text">
+            Escolha o caderno que combina com você e personalize e mude cada detalhe do seu jeito.
+          </p>
+        </div>
+
+        <div class="col-12 col-lg-6 order-2">
+          <div class="media-box">
+            <video autoplay muted loop playsinline>
+              <source src="./img/video-disco.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO 2 -->
+<section class="my-5">
+  <div class="container">
+    <div class="purple-box">
+      <div class="row g-0 align-items-center">
+        <div class="col-12 col-lg-6 px-5 py-3 order-1 order-lg-2">
+          <h3 class="pb-title-text fw-bold mb-4">
+            Troque suas folhas
+          </h3>
+          <p class="pb-desc-text">
+            Retire puxando de cima para baixo. Para recolocar, alinhe aos discos e pressione levemente.
+          </p>
+        </div>
+
+        <div class="col-12 col-lg-6 order-2 order-lg-1">
+          <div class="media-box">
+            <video autoplay muted loop playsinline>
+              <source src="./img/video-folha.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section class="container my-5">
+  <h4 class="sub-title text-center fw-bold mb-5">Confira todos os produtos:</h4>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-4">
+      <div class="product-card">
+        <img src="./img/licenciados.png">
+        <div class="product-type">Cadernos de Disco</div>
+        <hr class="product-divider">
+        <div class="product-title">LICENCIADOS</div>
+        <a href="https://www.kalunga.com.br/depto/escolar/cadernos-de-disco-grande/capa-licenciada/2/1871/11444" class="btn btn-comprar">
+          Confira
+        </a>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="product-card">
+        <img src="./img/brief.png">
+        <div class="product-type">Cadernos de Disco</div>
+        <hr class="product-divider">
+        <div class="product-title">EXECUTIVE BRIEF</div>
+        <a href="https://www.kalunga.com.br/busca/1?q=010283-010282-010284" class="btn btn-comprar">
+          Confira
+        </a>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="product-card">
+        <img src="./img/refil.png">
+        <div class="product-type">Cadernos de Disco</div>
+        <hr class="product-divider">
+        <div class="product-title">REFIL</div>
+        <a href="https://www.kalunga.com.br/busca/1?q=009161-008933-008936-008928-008935-008937-008938-009162-009163-008934" class="btn btn-comprar">
+          Confira
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

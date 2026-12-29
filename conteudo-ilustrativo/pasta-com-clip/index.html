@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasta Plástica com Clip</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+    .logo{
+        width: 8%;
+        align-items: center;
+        margin: 50px;
+    }
+
+    .font{
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .tam-titulo{
+        font-size: 3.0rem;
+        margin-bottom: 25px !important;
+    }
+
+    .tam-font{
+        font-size: 1.5rem;
+        font-weight: 100;
+    }
+
+    .color-text-white{
+        color: #fff;
+    }
+
+    .color-text-black{
+        color: #000;
+    }
+
+    .border-color{
+        border: 2px solid #000;
+        padding: 10px;
+        border-radius: 20px;
+        margin-top: 20px;
+    }
+
+    .bt-image{
+        width: 50px;
+        height: auto;
+        cursor: pointer;
+        margin: 7px;
+    }
+
+    .img-padding{
+        padding: 40px;
+    }
+
+    .bg-cinza{
+        background-color: #585858;
+    }
+
+    .bg-cinza-claro{
+        background-color: #eeeeee;
+    }
+
+    .padding-bg{
+        padding: 0px 80px 0px 80px;
+    }
+
+    .margin-top{
+        margin-top: 40px;
+    }
+
+    .botton-a4{
+        margin-bottom: 75px !important;
+    }
+
+    .border-img{
+        border-radius: 60px;
+    }
+
+    .w-80{
+        width: 80% !important;
+    }
+
+    .w-90{
+        width: 90% !important;
+    }
+
+    .margin-bottom{
+        margin-bottom: 0px;
+    }
+
+
+    .especificacoes {
+            text-align: center;
+            margin: 50px;
+        }
+        .item {
+            text-align: center;
+            padding: 0 20px;
+        }
+        .title-cat {
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-top: 0;
+            margin-bottom: .5rem;
+            line-height: 1.2;
+        }
+
+        .item:not(:last-child) {
+            border-right: 1px solid #000;
+            height: 60px;
+        }
+
+        @media (max-width: 1400px) {
+            .item:not(:last-child) {
+                 height: 80px;
+            }
+
+            .bt-image{
+                width: 45px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .tam-font {
+                font-size: 1.3rem;
+            }
+
+            .col-md-4 {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 1000px) {
+
+            .logo {
+                width: 12%;
+                align-items: center;
+                margin: 35px;
+            }
+            
+            .tam-font {
+                font-size: 1.1rem;
+            }
+
+            .botton-a4 {
+                margin-bottom: 40px !important;
+            }
+
+            .tam-titulo {
+                font-size: 2.5rem;
+            }
+
+            .col-md-4 {
+                width: 55%;
+            }
+
+            .padding-bg {
+                padding: 20px 40px 20px 40px;
+            }
+        }
+</style>
+
+<div class="text-center bg-black">
+    <img src="images/spiral-logo.png" class="logo" alt="Spiral">
+</div>
+
+<div class="container font">
+    <div class="row d-flex flex-column align-items-center text-center">
+        <div class="col-md-8">
+            <p class="tam-font">Apresente seus documentos com praticidade e segurança.<br> 
+                A <b style="font-weight: 600;">Pasta Plástica Spiral</b> é ideal para qualquer ambiente 
+                profissional ou acadêmico.</p>
+        </div>
+        <div class="col-md-10">
+            <img src="images/carrossel-branco.png" class="img-fluid troca-imagem" alt="Pastas com Clip">
+        </div>
+        <div class="col-md-4">
+            <div class="border-color">
+                <p class="tam-font margin-bottom">Selecione sua cor</p>
+                <img src="images/bt-preto.png" class="img-fluid bt-image" data-color="preto" alt="Botão Preto">
+                <img src="images/bt-roxo.png" class="img-fluid bt-image" data-color="roxo" alt="Botão Roxo">
+                <img src="images/bt-branco.png" class="img-fluid bt-image" data-color="branco" alt="Botão branco">
+                <img src="images/bt-rosa.png" class="img-fluid bt-image" data-color="rosa" alt="Botão Rosa">
+                <img src="images/bt-azul.png" class="img-fluid bt-image" data-color="azul" alt="Botão Azul">
+            </div>
+        </div>
+    </div>
+
+    <div class="row bg-cinza padding-bg margin-top align-items-center">
+        <div class="col-md-6">
+            <p class="tam-titulo color-text-white">Formato A4</p>
+            <p class="tam-font botton-a4 color-text-white">Apresente suas folhas sem amassar e mantenha seus documentos sempre protegidos e bem apresentados.</p>
+            <img src="images/icone-b.png" class="img-fluid w-80 icone-troca" alt="Cores">
+        </div>
+        <div class="col-md-6 d-flex justify-content-center">
+            <img src="images/formato-branco.png" class="img-fluid img-padding troca-imagem" alt="Pasta Plástica Spiral">
+        </div>
+    </div>
+
+    <div class="row margin-top align-items-center">
+        <div class="col-md-6">
+            <img src="images/fixacao-branco.png" class="img-fluid w-90 img-padding troca-imagem" alt="Pasta Plástica Spiral">
+        </div>
+        <div class="col-md-6">
+            <p class="tam-titulo">Fixação Segura</p>
+            <p class="tam-font">Com o clipe plástico, seus documentos permanecem fixos e organizados, sem a necessidade de grampos e evitando danos ao papel. Uma solução ideal para substituir pasta canaleta ou grampo trilho.</p> 
+        </div>
+    </div>
+
+    <div class="row bg-cinza padding-bg margin-top align-items-center">
+        <div class="col-md-6">
+            <p class="tam-titulo color-text-white">Design Moderno</p>
+            <p class="tam-font color-text-white">Com um visual sofisticado e discreto, esta pasta combina funcionalidade com um toque profissional.</p> 
+        </div>
+        <div class="col-md-6">
+            <img src="images/design-branco.png" class="img-fluid img-padding border-img troca-imagem" alt="Pasta Plástica Spiral">
+        </div>
+    </div>
+</div>
+
+    <div class="container">
+        <h3 class="especificacoes">Especificações Técnicas</h3>
+        <div class="row text-center mt-4 d-flex justify-content-center">
+            <div class="col-md-3 item">
+                <p class="title-cat">Tamanho A4</p>
+                <p>Compatível com documentos padrão</p>
+            </div>
+            <div class="col-md-3 item">
+                <p class="title-cat">Capacidade</p>
+                <p>Até 30 Folhas sem amassar</p>
+            </div>
+            <div class="col-md-3 item">
+                <p class="title-cat">Material</p>
+                <p>Plástico resistente de alta qualidade</p>
+            </div>
+            <div class="col-md-3 item">
+                <p class="title-cat">Design</p>
+                <p>Moderno e Minimalista</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const buttons = document.querySelectorAll(".bt-image");
+        const images = document.querySelectorAll(".troca-imagem");
+        const bgSections = document.querySelectorAll(".bg-cinza, .bg-cinza-claro, .color-text-white, .color-text-black");
+        const iconImage = document.querySelector(".icone-troca");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", function () {
+                let selectedColor = this.getAttribute("data-color");
+
+                // Troca as imagens
+                images.forEach(image => {
+                    let currentSrc = image.getAttribute("src");
+                    let newSrc = currentSrc.replace(/branco|preto|roxo|rosa|azul/g, selectedColor);
+                    image.setAttribute("src", newSrc);
+                });
+
+                if (iconImage) {
+                    iconImage.setAttribute("src", selectedColor === "branco" ? "images/icone-b.png" : "images/icone-p.png");
+                }
+
+                // Troca o fundo das seções
+                bgSections.forEach(section => {
+                    if (selectedColor === "branco") {
+                        section.classList.remove("bg-cinza-claro");
+                        section.classList.remove("color-text-black");
+                        section.classList.add("bg-cinza");
+                        section.classList.add("color-text-white");
+                    } else {
+                        section.classList.add("bg-cinza-claro");
+                        section.classList.add("color-text-black");
+                        section.classList.remove("bg-cinza");
+                        section.classList.remove("color-text-white");
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcador Spiral</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --purple: #5e0d7c;       /* roxo da marca (barra, botões, detalhes) */
+      --purple-dark: #7A0EA3;
+      --alt: #F6F3F9;          /* fundo das seções destacadas */
+      --ink: #000;
+      --text: #1F1F1F;
+      --line: #E6E0EC;
+      --r: 28px;
+      --sel: var(--purple);    /* cor da caneta selecionada (muda pelo script) */
+
+      /* Fontes responsivas: clamp(mínimo, fluido, máximo) */
+      --fs-hero:  clamp(2.2rem, 1.5rem + 3vw, 4rem);
+      --fs-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      --fs-sub:   clamp(1.1rem, 1rem + .5vw, 1.35rem);
+      --fs-lead:  clamp(1.05rem, .95rem + .5vw, 1.25rem);
+      --fs-body:  clamp(.95rem, .9rem + .25vw, 1.05rem);
+
+      /* Espaçamento vertical das seções */
+      --sec: clamp(3rem, 2rem + 4vw, 6rem);
+    }
+    body { font: var(--fs-body) "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+    p { color: var(--text); max-width: 52ch; }
+
+    /* Títulos (em <p>) */
+    .t-hero, .t-title, .t-sub { font-weight: 700; letter-spacing: -.02em; color: var(--ink); max-width: none; }
+    .t-hero  { font-size: var(--fs-hero); line-height: 1; }
+    .t-title { font-size: var(--fs-title); line-height: 1.1; }
+    .t-sub   { font-size: var(--fs-sub); margin-bottom: .3rem; }
+    .t-lead  { font-size: var(--fs-lead); }
+    .eyebrow { display: inline-block; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+               color: var(--purple); margin-bottom: .6rem; }
+
+    .alt { background: var(--alt); }
+    /* Fundo da seção de cores: cor da caneta com 20% sobre o branco (muda junto com o selo) */
+    .cores-sec { background: color-mix(in srgb, var(--sel) 5%, #fff); transition: background-color .4s; }
+    .sec        { padding-block: var(--sec); }
+    .sec-top    { padding-top: var(--sec); }
+    .sec-bottom { padding-bottom: var(--sec); }
+
+    /* 1. Barra com logo */
+    .topbar { background: var(--ink); padding: 1.1rem 0; text-align: center; }
+    .topbar img { height: clamp(26px, 3vw, 36px); width: auto; }
+
+    /* 2. Apresentação */
+    .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+    .chip { display: flex; flex-direction: column; padding: .6rem 1rem; min-width: 7.5rem; line-height: 1.15;
+            background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .chip strong { font-size: var(--fs-lead); color: var(--purple); }
+    .chip span { font-size: .85em; }
+
+    /* 3. Cores: foto + selo + canetas deitadas */
+    .color-card { position: relative; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .color-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity .25s; }   /* foto preenche o card inteiro */
+    .color-card img.fade { opacity: 0; }
+    .seal { position: absolute; top: 1.2rem; right: 1.2rem; display: flex; flex-direction: column; align-items: center; gap: .45rem; }
+    .seal-dot { width: 52px; height: 52px; border-radius: 50%; background: var(--sel); box-shadow: inset 0 0 0 1px #0002, 0 4px 12px #0002;
+                transition: background .3s; }
+    .seal-bar { width: 28px; height: 4px; border-radius: 4px; background: var(--sel); transition: background .3s; }
+    .seal-name { font-size: .8rem; font-weight: 700; }
+
+    /* --w: tamanho da caneta parada | --zoom: aumento ao clicar | --k: quanto a versão com ponta
+       é mais comprida (o script calcula sozinho). O recuo à esquerda é exatamente o que a caneta
+       cresce ao ser clicada, então a expandida encosta no início da coluna. */
+    .pens { --w: 74%; --zoom: 1.08; --k: 1;
+            display: flex; flex-direction: column; gap: clamp(.4rem, 1.2vw, .9rem); }
+    /* As imagens das canetas são em pé (≈115 x 1334); aqui elas são giradas para ficar deitadas,
+       com a tampa à esquerda e o texto legível. */
+    /* 80% da coluna, alinhada à direita: sobra espaço à esquerda para a ponta aparecer
+       e para o aumento do clique (scale 1.08) sem invadir a foto. */
+    .pen-btn { position: relative; display: block; width: var(--w); margin-left: calc(var(--w) * (var(--zoom) * var(--k) - 1)); aspect-ratio: 1334 / 115;
+               container-type: inline-size; background: none; border: 0; padding: 0;
+               transform-origin: right center; transition: transform .3s, opacity .3s; }   /* cresce só para a esquerda */
+    /* A imagem gira presa pelo fundo da caneta (lado direito). Todas têm o mesmo comprimento;
+       a versão com ponta é mais comprida e sobra só para a esquerda (o script calcula). */
+    .pen-btn img { position: absolute; top: 50%; left: 100%; height: 100cqw; width: auto; max-width: none;
+                   transform-origin: 50% 100%; transform: translate(-50%, -100%) rotate(-90deg);
+                   filter: drop-shadow(6px 0 8px #0002); }
+    .pens.has-sel .pen-btn:not([aria-pressed="true"]) { opacity: .55; }
+    .pen-btn:hover { transform: translateX(-6px); }
+    .pen-btn[aria-pressed="true"] { transform: scale(var(--zoom)); }   /* aumento ao clicar */
+    .pen-btn:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; border-radius: 8px; }
+
+    /* 4. Passo a passo (vídeos) */
+    .step { height: 100%; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+    .step-media { position: relative; }
+    .step video { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: var(--purple); }
+    .step-num { position: absolute; top: .8rem; left: .8rem; padding: .3rem .8rem; border-radius: 999px;
+                background: var(--purple); color: #fff; font-weight: 800; font-size: .85rem; box-shadow: 0 4px 10px #0002; }
+    .step figcaption { padding: 1rem 1.2rem 1.2rem; }
+    .step p:last-child { margin: 0; }
+
+    /* 5. Fotos de uso com texto no canto inferior direito */
+    .use { position: relative; margin: 0; border-radius: var(--r); overflow: hidden; }
+    .use img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--alt); }
+    .use figcaption { position: absolute; right: 1rem; bottom: 1rem; padding: .5rem 1.1rem; border-radius: 999px 999px 6px 999px;
+                      background: #fff; font-weight: 800; box-shadow: 0 6px 16px #0003; }
+
+    /* 6. Divisória */
+    .divider { width: min(85%, 960px); height: 2px; margin: 0 auto; border: 0; background: var(--purple); opacity: 1; }
+
+    /* 7. Shorts + CTA */
+    .short { display: block; width: min(100%, 340px); aspect-ratio: 9 / 16; margin: auto; border: 0; border-radius: var(--r); background: #000; }
+    .btn-cta { background: var(--purple); color: #fff; border-radius: 999px; padding: .85rem 2.2rem; font-weight: 700; }
+    .btn-cta:hover { background: var(--purple-dark); color: #fff; }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="container-fluid col-12 px-0">
+
+  <!-- 1. Barra com logo -->
+  <header class="topbar">
+    <img src="./img/spiral-logo.png" alt="Spiral" width="120" height="36">
+  </header>
+
+  <!-- 2. Apresentação do produto -->
+  <section class="my-3">
+    <div class="container">
+      <div class="row align-items-center gx-4 gy-5">
+        <div class="col-md-6">
+          <img src="./img/Caneta-Mkp.png" alt="Pincel Marcador Outline Spiral" class="hero-photo">
+        </div>
+        <div class="col-md-6">
+          <span class="eyebrow">Caneta Hidrográfica</span>
+          <p class="t-hero mb-3" role="heading" aria-level="1">Pincel Marcador Outline Spiral</p>
+          <p class="t-lead mb-4" style="max-width: 40ch;">Transforme suas criações artísticas com qualidade e estilo em cada traço</p>
+          <div class="d-flex flex-wrap gap-2">
+            <div class="chip"><strong>2,0 mm</strong><span>Ponta</span></div>
+            <div class="chip"><strong>6 cores</strong><span>Metálicas</span></div>
+            <div class="chip"><strong>Marcador</strong><span>com Contorno</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Conheça as cores (fundo na cor da caneta, 20%) -->
+  <section class="alt sec cores-sec">
+    <div class="container">
+      <div class="row align-items-center gx-4 gx-lg-5 gy-5">
+        <div class="col-md-5">
+          <figure class="color-card">
+            <img id="colorPhoto" src="" alt="">
+            <div class="seal" aria-hidden="true">
+              <span class="seal-dot"></span>
+              <span class="seal-bar"></span>
+              <span class="seal-name" id="sealName"></span>
+            </div>
+          </figure>
+        </div>
+        <div class="col-md-7">
+          <p class="t-title mb-2" role="heading" aria-level="2">Conheça as cores</p>
+          <p class="mb-4">Toque em uma caneta para ver a cor em destaque.</p>
+          <div class="pens" id="pens" role="group" aria-label="Cores disponíveis"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Como usar: passo a passo (vídeos em loop) -->
+  <section class="sec">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="t-title mb-3" role="heading" aria-level="2">Como usar sua caneta</p>
+        <p class="t-lead mx-auto">Passo a passo simples para ativar o fluxo e escrever sem falhas.</p>
+      </div>
+      <div class="row g-3 g-lg-4">
+        <div class="col-6 col-lg-3">
+          <figure class="step">
+            <div class="step-media"><video src="./img/passo-1.mp4" autoplay muted loop playsinline aria-label="Passo 1"></video><span class="step-num">Passo 1</span></div>
+            <figcaption><p class="t-sub" role="heading" aria-level="3">Agite</p><p>Agite para uniformizar a tinta e reduzir bolhas.</p></figcaption>
+          </figure>
+        </div>
+        <div class="col-6 col-lg-3">
+          <figure class="step">
+            <div class="step-media"><video src="./img/passo-2.mp4" autoplay muted loop playsinline aria-label="Passo 2"></video><span class="step-num">Passo 2</span></div>
+            <figcaption><p class="t-sub" role="heading" aria-level="3">Ative a Ponta</p><p>Pressione a ponta para liberar a tinta.</p></figcaption>
+          </figure>
+        </div>
+        <div class="col-6 col-lg-3">
+          <figure class="step">
+            <div class="step-media"><video src="./img/passo-3.mp4" autoplay muted loop playsinline aria-label="Passo 3"></video><span class="step-num">Passo 3</span></div>
+            <figcaption><p class="t-sub" role="heading" aria-level="3">Desenhe</p><p>Agora escreva no papel com o traço firme e contínuo</p></figcaption>
+          </figure>
+        </div>
+        <div class="col-6 col-lg-3">
+          <figure class="step">
+            <div class="step-media"><video src="./img/passo-4.mp4" autoplay muted loop playsinline aria-label="Passo 4"></video><span class="step-num">Passo 4</span></div>
+            <figcaption><p class="t-sub" role="heading" aria-level="3">Feche Bem</p><p>Tampe após o uso para evitar que a tinta seque ou vaze.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Onde escrever: fotos de uso -->
+  <section class="sec-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="t-title mb-3" role="heading" aria-level="2">Onde escrever</p>
+        <p class="t-lead mx-auto">Do branco ao preto, o efeito contorno aparece com o mesmo destaque.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6"><figure class="use"><img src="./img/foto-ambientada-1.png" alt="Escrita em Folha Branca" loading="lazy"><figcaption>Folha Branca</figcaption></figure></div>
+        <div class="col-md-6"><figure class="use"><img src="./img/foto-ambientada-2.png" alt="Escrita em Folha Preta" loading="lazy"><figcaption>Folha Preta</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Divisória -->
+  <hr class="divider">
+
+  <!-- 7. Shorts + CTA -->
+  <section class="sec">
+    <div class="container">
+      <div class="row align-items-center gx-4 gy-5">
+        <div class="col-md-6">
+          <!-- Troque ID_DO_VIDEO pelo código do Shorts (youtube.com/shorts/ID_DO_VIDEO) -->
+          <iframe class="short" src="https://www.youtube.com/embed/_3DssPSr0FU?si=CNAhkA3c4rYsKadx" title="Pincel Marcador Outline Spiral no YouTube" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="col-md-6 text-center text-md-start">
+          <p class="t-title mb-3" role="heading" aria-level="2">Continue Explorando</p>
+          <p class="t-lead mb-4 mx-auto mx-md-0">Descubra mais produtos da linha Spiral.</p>
+          <a href="https://www.kalunga.com.br/marca/spiral/63935829/0001" class="btn btn-cta" target="_top">Confira</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <script>
+    // ===== CANETA DO PRODUTO DESTA PÁGINA =====
+    // Número da cor na lista abaixo (1 a 6). É a cor que aparece na foto ao abrir
+    // e para onde a foto volta quando a pessoa desmarca a caneta.
+    const INICIAL = 1;
+
+    // Nome (aparece no selo), cor do selo e nome do arquivo da cor.
+    // Para cada cor a página usa 3 imagens:
+    //   caneta-COR.png       → caneta tampada (lista)
+    //   caneta-COR2.png      → caneta sem tampa, com ponta (ao clicar)
+    //   caneta-COR-foto.png  → foto grande da esquerda
+    const lista = [
+      ["Laranja", "#FF8400", "laranja"],
+      ["Verde",   "#008300", "verde"],
+      ["Lilás",   "#8D6D9E", "lilas"],
+      ["Roxo",    "#744D8E", "roxa"],
+      ["Azul",    "#004F8E", "azul"],
+      ["Preto",   "#000000", "preta"]
+    ];
+    const PASTA = "./img/";   // pasta das imagens das canetas
+    const cores = lista.map(([nome, cor, arq]) =>
+      [nome, cor, `${PASTA}caneta-${arq}.png`, `${PASTA}caneta-${arq}-foto.png`, `${PASTA}caneta-${arq}2.png`]);
+
+    const ALTURA_BASE = 1334;   // altura em px das imagens sem ponta (caneta-laranja.png etc.)
+    const pens = document.getElementById("pens");
+    const foto = document.getElementById("colorPhoto");
+    const sealName = document.getElementById("sealName");
+    const raiz = document.documentElement.style;
+
+    pens.innerHTML = cores.map(([n, , src], i) =>
+      `<button type="button" class="pen-btn" aria-pressed="false" aria-label="${n}" data-i="${i}">
+         <img src="${src}" alt=""></button>`).join("");
+    cores.forEach(c => { new Image().src = c[3]; });   // pré-carrega as fotos grandes
+
+    // Pré-carrega as canetas com ponta e mede a mais comprida, para reservar o recuo certo
+    let k = 1;
+    cores.forEach(c => {
+      const im = new Image();
+      im.onload = () => { k = Math.max(k, im.naturalHeight / ALTURA_BASE); pens.style.setProperty("--k", k); };
+      im.src = c[4];
+    });
+
+    // Mostra uma cor na foto e no selo. marcar = true também destaca a caneta.
+    function mostrar(idx, marcar, animar) {
+      const [n, cor, , img] = cores[idx];
+      pens.querySelectorAll(".pen-btn").forEach((b, j) => {
+        const ativa = marcar && j === idx;
+        b.setAttribute("aria-pressed", ativa);
+        const im = b.querySelector("img");
+        const src = ativa ? cores[j][4] : cores[j][2];
+        if (im.getAttribute("src") === src) return;
+        // Com ponta: comprimento proporcional à altura real da imagem
+        im.onload = () => { im.style.height = ativa ? `${im.naturalHeight / ALTURA_BASE * 100}cqw` : ""; };
+        im.onerror = () => { im.onerror = null; im.src = cores[j][2]; };   // sem imagem com ponta: mantém a normal
+        im.src = src;
+      });
+      pens.classList.toggle("has-sel", marcar);
+      raiz.setProperty("--sel", cor);
+      sealName.textContent = n;
+      if (foto.getAttribute("src") === img) return;
+      const trocar = () => { foto.src = img; foto.alt = `Pincel Marcador Outline Spiral na cor ${n}`; foto.classList.remove("fade"); };
+      if (animar) { foto.classList.add("fade"); setTimeout(trocar, 250); } else trocar();
+    }
+
+    // Clique: destaca a caneta. Clicar de novo na mesma volta para a cor INICIAL.
+    pens.addEventListener("click", e => {
+      const b = e.target.closest(".pen-btn");
+      if (!b) return;
+      const jaAtiva = b.getAttribute("aria-pressed") === "true";
+      jaAtiva ? mostrar(INICIAL - 1, false, true) : mostrar(+b.dataset.i, true, true);
+    });
+    mostrar(INICIAL - 1, false, false);
+
+    // Ajusta a altura do iframe na página da loja
+    let ultimaAltura = 0;
+    function enviarAltura() {
+      const altura = document.documentElement.scrollHeight;
+      if (altura !== ultimaAltura) {
+        ultimaAltura = altura;
+        window.parent.postMessage({ type: "resizeIframe", height: altura }, "*");
+      }
+    }
+    window.addEventListener("load", enviarAltura);
+    new ResizeObserver(enviarAltura).observe(document.body);
+  </script>
+</body>
+</html>

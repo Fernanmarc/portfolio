@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadeira Gamer PlayStation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+    .bg-image{
+        background-color: #010101;
+    }
+
+    .espaco{
+        margin: 0;
+    }
+    
+    .padding-img{
+        padding: 0px 20px;
+    }
+
+    .item{
+        width: 290px;
+    }
+
+    .descricao-esp{
+        color: #017ec1;
+        text-align: left
+    }
+    
+    .texto-esp{
+        color: #fff;
+        text-align: left;
+    }
+
+    .padding-esp{
+        padding: 40px 0px 0px 80px;
+    }
+
+    .linha {
+            width: 200px;
+            height: 5px;
+            background-color: rgb(255, 255, 255);
+            border-radius: 10px;
+            margin: 35px auto;
+        }
+
+    .title-cat{
+        font-size: 3rem;
+        font-weight: 400;
+        color: #fff;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .estilo-cat{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .cat{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    .texto-cat{
+        color: #fff;
+        text-align: center;
+        margin: 10px;
+        font-size: 1rem;
+        font-weight: 400;
+    }
+
+    .w-90{
+        max-width: 90% !important;
+    }
+
+    .w-60{
+        max-width: 50% !important;
+    }
+
+    .cadeira{
+        display: flex;
+        justify-content: center;
+    }
+
+    @media (max-width: 1400px) {
+        .item {
+            width: 250px;
+        }
+
+        .c{
+            max-width: 80%;
+        }
+
+        .img-cat{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .item {
+            width: 400px;
+        }
+
+        .padding-img{
+            max-width: 60% !important;
+            padding: 0px 0px;
+        }
+
+        .img-cat{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .texto-esp{
+            font-size: 0.8rem;
+        }
+
+        .w-60{
+            width: 50% !important;
+        }
+    }
+
+    @media (max-width: 1000px) {
+        .texto-esp{
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .descricao-esp{
+            font-size: 1rem;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .cat{
+            flex-wrap: nowrap;
+        }
+
+        .texto-cat{
+            font-size: 0.7rem;
+        }
+
+        .title-cat{
+            font-size: 2.5rem;
+        }
+        
+        .b-1000{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            align-content: center;
+        }
+
+        .padding-esp{
+            text-align: center;
+            padding: 40px 0px 40px 0px;
+        }
+
+    }
+
+
+</style>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <img src="./images/cd_01.jpg" class="img-fluid" alt="">
+        </div>
+        <div class="col-md-12">
+            <img src="./images/cd_03.jpg" class="img-fluid" alt="">
+        </div>
+        <div class="col-md-12">
+            <img src="./images/cd_04.jpg" class="img-fluid" alt="">
+        </div>
+    </div>
+
+    <div class="row espaco text-center d-flex justify-content-center bg-image">
+            <div class="col-md-3 item">
+                <p class="descricao-esp">SGS CILINDRO DE GÁS</p>
+                <p class="texto-esp">Elevador de gás certificado pela SGS: durável e seguro.</p>
+            </div>
+            <div class="col-md-3 item">
+                <p class="descricao-esp">PÉS EM FORMATO ESTRELA</p>
+                <p class="texto-esp">Suporta até 120kg, oferecendo estabilidade, conforto e durabilidade excepcionais</p>
+            </div>
+            <div class="col-md-3 item">
+                <p class="descricao-esp">ESTRUTURA ESTÁVEL DE MECANISMO BORBOLETA</p>
+                <p class="texto-esp">Garante uma longa vida útil para sua cadeira gamer.</p>
+            </div>
+            <div class="col-md-3 item">
+                <p class="descricao-esp">BASE RESISTENTE</p>
+                <p class="texto-esp">Proporciona estabilidade por horas, garantindo conforto durante os jogos.</p>
+            </div>
+    </div>
+
+    <div class="row espaco bg-image">
+        <div class="col-12">
+            <div class="linha"></div>
+        </div>
+    </div>
+    
+
+    <div class="row espaco bg-image">
+        <div class="col-md-6 estilo-cat">
+            <p class="title-cat">Características</p>
+            <div class="cat">
+                <div class="img-cat">
+                    <img src="./images/cat-1.png" class="img-fluid padding-img c" alt="ALMOFADAS">
+                    <p class="texto-cat">ALMOFADAS DE <br>PESCOÇO E LOMBAR</p>
+                </div>
+                <div class="img-cat">
+                    <img src="./images/cat-2.png" class="img-fluid padding-img c" alt="ASSENTO AJUSTÁVEL">
+                    <p class="texto-cat">ASSENTO AJUSTÁVEL</p>
+                </div>
+            </div>
+            <div class="cat">
+                <div class="img-cat">
+                    <img src="./images/cat-3.png" class="img-fluid padding-img c" alt="APOIO ERGONÔMICO">
+                    <p class="texto-cat">APOIO ERGONÔMICO</p>
+                </div>
+                <div class="img-cat">
+                    <img src="./images/cat-4.png" class="img-fluid padding-img c" alt="GAMER">
+                    <p class="texto-cat">GAMER</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 cadeira">
+            <img src="./images/cadeira-grande.png" class="img-fluid w-90" alt="CADEIRA GAMER PLAYSTATION">
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <img src="./images/cd_07.jpg" class="img-fluid" alt="">
+        </div>
+    </div>
+
+    <div class="row espaco b-1000 bg-image">
+        <div class="col-md-5 padding-esp">
+            <img src="./images/nome.png" class="img-fluid w-60" alt="">
+            <p class="descricao-esp">ITENS INCLUSOS:</p>
+            <p class="texto-esp">
+                • (1x) Cadeira gamer <br>
+                • (1x) Almofada para apoio de pescoço <br>
+                • (1x) Almofada para apoio lombar <br>
+                • (1x) Manual de instruções <br>
+            </p>
+            <p class="texto-esp">
+                Suporta até 120 kg <br>
+                Validade indeterminada <br>
+                Garantia: 3 meses <br>
+                Composição: Estrutura de metal revestida de <br> espuma com acabamento em PU <br>
+            </p>
+            <img src="./images/botoes-play.png" class="img-fluid w-60" alt="">
+        </div>
+        <div class="col-md-7">
+            <img src="./images/cadeira-metade.png" class="img-fluid" alt="">
+        </div>
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carregador Portátil Power Bank USB, Fast Charger PD, 20000mAh, 2Plug - 745832</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+/* ==================================================
+   RESET E BASE
+================================================== */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==================================================
+   BACKGROUNDS E CORES
+================================================== */
+
+.bg-image {
+  /* background-image: url('./images/background.jpg'); */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+}
+
+.bg-black {
+  background-color: #212121;
+}
+
+/* ==================================================
+   LOGO
+================================================== */
+
+.logo {
+  width: 10%;
+  margin: 25px auto;
+  display: block;
+}
+
+/* ==================================================
+   TIPOGRAFIA
+================================================== */
+
+.title {
+  font-size: 2.3rem;
+  font-weight: 600;
+}
+
+.sub-title {
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+
+.margin-title {
+  margin: 20px 0;
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 1rem;
+  padding: 0 15px;
+}
+
+/* ==================================================
+   ESPAÇAMENTOS
+================================================== */
+
+.padding-title {
+  padding: 0 150px 0 0;
+}
+
+.padding-text {
+  padding: 0 20px;
+}
+
+.mg-tp {
+  margin-top: 25px;
+}
+
+/* ==================================================
+   IMAGENS
+================================================== */
+
+.pb-img {
+  max-width: 60% !important;
+}
+
+.w-90 {
+  max-width: 90% !important;
+}
+
+.w-80 {
+  max-width: 80% !important;
+}
+
+.wi-70 {
+  max-width: 70%;
+}
+
+/* ==================================================
+   TOOLTIP
+================================================== */
+
+.tooltip-custom {
+  position: absolute;
+  background-color: #2b2b2b;
+  color: #fff;
+  padding: 14px 25px;
+  border-radius: 12px;
+  border: 1px solid #fffae5;
+  font-size: 1rem;
+  line-height: 1.1rem;
+  white-space: nowrap;
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+  transform: translate(-40%, -180%);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.tooltip-custom-baixo {
+  transform: translate(-40%, 40%) !important;
+}
+
+.tooltip-wrapper:hover .tooltip-custom {
+  opacity: 1;
+}
+
+/* ==================================================
+   BOTÕES RESPONSIVOS
+================================================== */
+
+.resp-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 0.9rem;
+}
+
+/* ==================================================
+   IMAGEM COM TEXTO OVERLAY
+================================================== */
+
+.imagem-texto-overlay {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.caixa-texto {
+  position: absolute;
+  top: 25%;
+  left: 5%;
+  max-width: 475px;
+  background-color: rgba(0, 0, 0, 0.85);
+  border-radius: 30px;
+}
+
+/* ==================================================
+   LAYOUT AUXILIAR
+================================================== */
+
+.pq {
+  display: flex;
+}
+
+.espec-txt {
+  margin-bottom: 0;
+}
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+/* -------- <= 1400px -------- */
+@media (max-width: 1400px) {
+  .sub-title {
+    font-size: 1.2rem;
+  }
+
+  .caixa-texto {
+    top: 18%;
+    left: 6%;
+    max-width: 380px;
+  }
+
+  .padding-text {
+    padding: 0 8px;
+  }
+}
+
+/* -------- <= 1200px -------- */
+@media (max-width: 1200px) {
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .sub-title {
+    font-size: 1.1rem;
+  }
+
+  .padding-title {
+    padding: 0 115px 0 0;
+  }
+
+  .caixa-texto {
+    top: 10%;
+    left: 15%;
+    max-width: 655px;
+  }
+}
+
+/* -------- <= 992px -------- */
+@media (max-width: 992px) {
+  .sub-title {
+    font-size: 0.9rem;
+  }
+
+  .padding-title {
+    padding: 0 115px 0 0;
+  }
+
+  .wi-70 {
+    max-width: 80% !important;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-text {
+    font-size: 0.8rem;
+    padding: 0;
+  }
+
+  .caixa-texto {
+    max-width: 490px;
+  }
+}
+
+/* -------- <= 768px -------- */
+@media (max-width: 768px) {
+  .resp-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+  }
+
+  .pq {
+    flex-direction: column-reverse;
+  }
+
+  .espec-txt {
+    margin-bottom: 15px;
+  }
+
+  .padding-title {
+    padding: 0px;
+  }
+
+  .mb-mob{
+    margin-bottom: 0px !important ;
+  }
+
+  .caixa-texto {
+        top: 0%;
+        left: 15%;
+        max-width: 70%;
+        padding: 1.5rem;
+        border-radius: 60px !important;
+  }
+
+  .caixa-texto h3 {
+    font-size: 1.25rem;
+  }
+
+  .caixa-texto p {
+    font-size: 0.8rem;
+  }
+
+  .padding-text {
+    padding: 0 0 9px 0;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10 bg-image">
+
+        <!-- Logo -->
+        <div class="row bg-black">
+          <div class="col-md-12 text-center">
+            <img src="./images/2plug.png" class="logo" alt="2plug logo" />
+          </div>
+        </div>
+
+        <div class="row align-items-center text-center text-md-start mt-5"
+          style="border-bottom: 2px solid #212121;">
+
+          <!-- Texto (primeiro no mobile) -->
+          <div class="col-12 col-md-6 order-1 order-md-2">
+            <p class="sub-title padding-title">
+              Leve energia para onde você for com o
+              <b>Carregador Portátil USB OP18S da 2Plug</b>.<br>
+              Compacto, eficiente e com visual moderno preta, é a escolha perfeita
+              para quem busca praticidade e energia em qualquer lugar.
+            </p>
+          </div>
+
+          <!-- Imagem (embaixo no mobile) -->
+          <div class="col-12 col-md-6 mb-4 mb-md-0 mb-mob text-center order-2 order-md-1">
+            <img src="./images/powerbank.png" class="img-fluid wi-70" alt="Power Bank">
+          </div>
+
+        </div>
+
+
+
+        <!-- Seção Conexões -->
+        <div class="row text-center py-5">
+          <div class="col-md-12">
+            <h2 class="title mb-4">Conexões Inteligentes</h2>
+            <p class="sub-title">
+              Nunca foi tão prático carregar seus dispositivos de forma rápida.<br>
+              Perfeito para acompanhar sua rotina intensa, da correria do <br> trabalho até as maratonas de séries.
+            </p>
+
+            <div class="mt-5 mb-5 text-center">
+              <div class="position-relative d-inline-block">
+                <img src="./images/pb-entradas.png" alt="Entradas" class="img-fluid pb-img">
+
+                <!-- Botões numerados com tooltip -->
+                <!-- Botão 1 -->
+                <div class="tooltip-wrapper position-absolute"
+                  style="top: 67%; left: 30%; transform: translate(-50%, -50%);">
+                  <button class="btn btn-light rounded-circle p-0 resp-btn">1</button>
+                  <div class="tooltip-custom tooltip-custom-baixo">
+                    <strong>Entrada</strong><br>Micro-USB
+                  </div>
+                </div>
+
+                <!-- Botão 2 -->
+                <div class="tooltip-wrapper position-absolute"
+                  style="top: 35%; left: 39.4%; transform: translate(-50%, -50%);">
+                  <button class="btn btn-light rounded-circle p-0 resp-btn">2</button>
+                  <div class="tooltip-custom">
+                    <strong>Entrada / Saída</strong><br>Type-C
+                  </div>
+                </div>
+
+                <!-- Botão 3 -->
+                <div class="tooltip-wrapper position-absolute"
+                  style="top: 68%; left: 52%; transform: translate(-50%, -50%);">
+                  <button class="btn btn-light rounded-circle p-0 resp-btn">3</button>
+                  <div class="tooltip-custom tooltip-custom-baixo">
+                    <strong>Saída</strong><br>USB 1 - Rápida
+                  </div>
+                </div>
+
+                <!-- Botão 4 -->
+                <div class="tooltip-wrapper position-absolute"
+                  style="top: 33%; left: 67.5%; transform: translate(-50%, -50%);">
+                  <button class="btn btn-light rounded-circle p-0 resp-btn">4</button>
+                  <div class="tooltip-custom">
+                    <strong>Saída</strong><br>USB 2 - Padrão
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Cards -->
+        <div class="row text-center g-4 pb-5">
+          <!-- Card 1 -->
+          <div class="col-12 col-md-4">
+            <img src="./images/card-1.png" class="img-fluid w-80 mb-3" alt="Card 1">
+            <h5 class="card-title margin-title">Controle ao Seu Alcance</h5>
+            <p class="card-text">Com o indicador de bateria acionado por botão, você acompanha o nível de energia de forma simples, 
+              sempre que precisar.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-12 col-md-4">
+            <img src="./images/card-2.png" class="img-fluid w-80 mb-3" alt="Card 2">
+            <h5 class="card-title margin-title">Carregamento Rápido</h5>
+            <p class="card-text">A tecnologia Fast Charger com Power Delivery garante recargas super-rápidas e seguras,
+              otimizando seu tempo com eficiência.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-12 col-md-4">
+            <img src="./images/card-3.png" class="img-fluid w-80 mb-3" alt="Card 3">
+            <h5 class="card-title margin-title">Compacto e Elegante</h5>
+            <p class="card-text">Design minimalista e funcional que cabe no bolso, combina com seu dia a dia e acompanha
+              você onde for.</p>
+          </div>
+        </div>
+
+        <div class="position-relative imagem-texto-overlay text-center" style="padding: 20px">
+          <picture>
+            <!-- Versão para telas grandes (>=1200px) -->
+            <source media="(max-width: 1200px)" srcset="./images/img-aplicativos-mobile.png" class="img-fluid w-90">
+            <!-- Versão padrão (mobile e tablets) -->
+            <img src="./images/img-aplicativos.png" alt="Compatibilidade" class="img-fluid w-90">
+          </picture>
+          <div class="caixa-texto position-absolute p-4">
+            <h3 class="fw-bold text-white mg-tp mb-4">Compatibilidade Universal</h3>
+            <p class="text-white padding-text">
+            Compatível com smartphones Android, iPhone, Fones de ouvido, 
+            Tablets e muito mais. Seja em casa, no trabalho ou em aventuras pelo mundo, 
+            fique sempre conectado.
+            </p>
+          </div>
+        </div>
+
+
+    </div>
+  </div>
+  </div>
+
+  <script>
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+  </script>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

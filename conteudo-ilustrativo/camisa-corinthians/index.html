@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        .video-container {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            opacity: 0.8;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Carrossel */
+        .carousel-wrapper {
+            position: relative;
+        }
+
+        .infinite-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 15px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .infinite-track::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .card-item {
+            scroll-snap-align: start;
+            flex: 0 0 100%; /* 576px: 1 card */
+        }
+
+        @media (min-width: 576px) {
+            .card-item {
+                flex: 0 0 50%; /* 576px a 991px: 2 card */
+            }
+        }
+
+        @media (min-width: 992px) {
+            .card-item {
+                flex: 0 0 calc(100% / 3); /* 992px a 1399px: 3 card*/
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .card-item {
+                flex: 0 0 25%; /* 1400px ou mais: 4 card */
+            }
+        }
+
+        /* Estilo dos Cards */
+        .player-card {
+            background: linear-gradient(180deg, #374151 0%, #111827 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .player-card img {
+            width: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 5px 15px 15px 15px;
+            background: linear-gradient(180deg, rgb(0 0 0 / 72%) 0%, rgba(0, 0, 0, 0.95) 75%);
+        }
+
+        .btn-buy {
+            border: 1.5px solid #fcea64;
+            color: #fcea64;
+            background: rgba(0, 162, 255, 0.05);
+            font-weight: 700;
+            font-size: 0.75rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-buy:hover {
+            background-color: #fcea64;
+            color: #000;
+            box-shadow: 0 0 12px rgba(254, 255, 255, 0.301);
+        }
+
+        /* Setas de Controle */
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 50%;
+            z-index: 10;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        .nav-btn-left {
+            left: -15px;
+        }
+
+        .nav-btn-right {
+            right: -15px;
+        }
+
+        .nav-btn:hover {
+            background-color: #e4d24a;
+        }
+
+        /* Estilos Textos*/
+
+        .title-card{
+            font-size: 2rem;
+        }
+
+        .subtitle-card{
+            font-size: 1.3rem;
+        }
+
+        .text-card {
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .text-card-2 {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .font-title {
+            font-size: 5rem;
+            line-height: 1.1;
+        }
+
+        .font-subtitle {
+            font-size: 1.8rem;
+        }
+
+        .title-secao-video{
+            font-size: 2.5rem;
+        }
+
+        .subtitle-secao-video{
+            font-size: 1.3rem;
+        }
+
+        .text-carrossel{
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* Suaviza a transição de opacidade da legenda */
+        .hover-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        /* Exibe a legenda ao passar o mouse sobre o container */
+        .position-relative:hover .hover-overlay {
+            opacity: 1;
+        }
+
+        .selo{
+            max-height: 80px;
+        }
+
+        @media (max-width: 1400px) {
+            .font-title {
+                font-size: 4.4rem;
+                line-height: 1;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .font-title {
+                font-size: 3.5rem;
+                line-height: 1;
+            }
+
+            .selo{
+                max-height: 60px;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .banner-selo {
+                display: none !important;
+            }
+
+            .banner-container {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+
+            .banner-texto {
+                position: static !important;
+                order: 1 !important;
+                text-align: center !important;
+                margin-left: 0 !important;
+                color: #fff !important;
+            }
+
+            .banner-container picture {
+                order: 2 !important;
+                width: 100%;
+            }
+        }
+
+        /* Ajustes de fontes para Tablets e Celulares */
+        @media (max-width: 767.98px) {
+            .font-title {
+                font-size: 2.8rem;
+                line-height: 1.1;
+            }
+
+            .font-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .title-secao-video {
+                font-size: 2rem;
+            }
+
+            .subtitle-secao-video {
+                font-size: 1.1rem;
+            }
+
+            .title-card {
+                font-size: 1.6rem;
+            }
+
+            .subtitle-card {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .font-title {
+                font-size: 2.1rem;
+            }
+
+            .font-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .title-secao-video {
+                font-size: 1.6rem;
+            }
+
+            .subtitle-secao-video {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="col-12 col-md-10 mx-auto py-0 text-white" style="background-color: #000;">
+        <div class="container-fluid py-0 mb-4">
+            <div class="row text-center">
+                <div class="col-12 p-0 py-0 text-white">
+                    <div class="banner-container position-relative overflow-hidden">
+                        <div class="banner-selo position-absolute top-0 start-0 p-3 p-md-4 ms-5">
+                            <img src="./img-2/selo.png" alt="Selo" class="img-fluid selo">
+                        </div>
+                        <div
+                            class="banner-texto position-absolute bottom-0 start-0 text-start text-white p-3 p-md-4 w-100 ms-5">
+                            <p class="mb-0 font-subtitle">Chegou o novo manto do</p>
+                            <p class="fw-bold text-uppercase mb-4 font-title">Corinthians</p>
+                        </div>
+
+                        <picture>
+                            <!-- Imagem exibida ABAIXO de 992px -->
+                            <source media="(max-width: 991.98px)" srcset="./img-2/banner-principal-2.jpg">
+
+                            <!-- Imagem principal (exibida em 992px ou MAIS) -->
+                            <img src="./img-2/banner-principal.jpg" alt="Banner Principal"
+                                class="banner-img img-fluid">
+                        </picture>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Vídeo -->
+        <div class="container-fluid my-4">
+            <div class="row d-flex justify-content-center">
+                <div class="col-12 d-flex flex-column align-items-center">
+                    <p class="fw-bold text-center mb-2 title-secao-video">Manto Alvinegro</p>
+                    <p class="mb-4 text-center subtitle-secao-video">Mais que uma Camisa, o orgulho de ser Fiel.
+                        Veja cada detalhe em movimento.</p>
+                    
+                    <!-- Contêiner -->
+                    <div class="row w-100 justify-content-around">
+                        <div class="col-10 mt-3">
+                            <div class="ratio ratio-16x9" style="border: 2px solid #ffff;">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/mSLDn3rkUNk?si=_Jv6d_4dFfWf0zUZ" title="YouTube video player" 
+                                frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid mt-5 mb-4 text-white">
+            <div class="container my-5">
+                <div class="row mt-2 g-3">
+                <!-- Coluna da Esquerda (Acompanha a altura da coluna da direita) -->
+                <div class="col-12 col-md-6 mb-5 mt-5 d-flex flex-column">
+                    <div class="position-relative overflow-hidden rounded h-100 flex-grow-1" style="border: 1px solid #ffffff5e;">
+                        <img src="./img-2/foto-numero-1.jpg" class="img-fluid w-100 h-100 position-absolute top-0 start-0" style="object-fit: cover;" alt="Camisa Retrô Corinthians 1990 | Kalunga">
+                        <p class="b-padding text-photo-1 position-absolute bottom-0 start-0 w-100 m-0 p-3 bg-dark text-card" style="z-index: 2;">
+                            Quando o país ficou preto e branco.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Coluna da Direita (Define a altura natural) -->
+                <div class="col-12 col-md-6 mb-5 mt-5 ">
+                    <p class="fw-bold mb-1 title-card">Acabamentos</p>
+                    <p class="text-white subtitle-card">Qualidade digna de um clube histórico</p>
+
+                    <!-- Linha 1 de Miniaturas -->
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <div class="position-relative overflow-hidden rounded" style="border: 1px solid #ffffff5e;">
+                                <img src="./img-2/foto-numero-2.jpg" class="img-fluid w-100 d-block" alt="Gola Polo">
+                                <p class="b-padding text-photo-2 position-absolute top-0 start-0 w-100 h-100 m-0 p-3 bg-dark bg-opacity-75 d-flex align-items-center justify-content-center text-center hover-overlay text-card-2">
+                                    Gola Polo
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="position-relative overflow-hidden rounded" style="border: 1px solid #ffffff5e;">
+                                <img src="./img-2/foto-numero-3.jpg" class="img-fluid w-100 d-block" alt="Escudo do Corinthians em Silk">
+                                <p class="b-padding text-photo-2 position-absolute top-0 start-0 w-100 h-100 m-0 p-3 bg-dark bg-opacity-75 d-flex align-items-center justify-content-center text-center hover-overlay text-card-2">
+                                    Escudo do Corinthians em Silk
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Linha 2 de Miniaturas -->
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="position-relative overflow-hidden rounded" style="border: 1px solid #ffffff5e;">
+                                <img src="./img-2/foto-numero-4.jpg" class="img-fluid w-100 d-block" alt="Bordado Edição Especial 1990">
+                                <p class="b-padding text-photo-2 position-absolute top-0 start-0 w-100 h-100 m-0 p-3 bg-dark bg-opacity-75 d-flex align-items-center justify-content-center text-center hover-overlay text-card-2">
+                                    Bordado Edição Especial 1990
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="position-relative overflow-hidden rounded" style="border: 1px solid #ffffff5e;">
+                                <img src="./img-2/foto-numero-5.jpg" class="img-fluid w-100 d-block" alt="A história em cada detalhe">
+                                <p class="b-padding text-photo-2 position-absolute top-0 start-0 w-100 h-100 m-0 p-3 bg-dark bg-opacity-75 d-flex align-items-center justify-content-center text-center hover-overlay text-card-2">
+                                    A história em cada detalhe
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div> 
+            </div> 
+        </div> 
+
+        <!-- Seção de Vídeo -->
+        <div class="container-fluid my-4">
+            <div class="row d-flex justify-content-center">
+                <div class="col-12 d-flex flex-column align-items-center">
+                    <p class="fw-bold text-center mb-2 title-secao-video">Conforto e Qualidade</p>
+                    <p class="mb-4 text-center subtitle-secao-video">Ideal para o dia a dia ou para aqueles momentos de torcida intensa.</p>
+
+                    <!-- Contêiner -->
+                    <div class="row w-100 justify-content-around">
+                        <div class="col-10 mt-3">
+                            <div class="ratio ratio-16x9" style="border: 2px solid #ffff;">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/bVWqFZc9hvI?si=Wa5_mizO547WMAv7" 
+                                title="Camisa Retrô Corinthians | Kalunga" frameborder="0" allow="accelerometer; autoplay; clipboard-write; 
+                                encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid mt-5 mb-4 text-white">
+
+            <!-- Carrossel de Jogadores -->
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <h3 class="fw-bold mt-5 title-secao-video">Vestindo a História</h3>
+                        <p class="mb-4 subtitle-secao-video">Torça com a paixão das Camisas Retrô Corinthians,
+                            garanta já a sua!</p>
+
+                        <!-- Container Relativo para Controles e Cards -->
+                        <div class="carousel-wrapper">
+                            <button class="nav-btn nav-btn-left" onclick="scrollCarousel(-1)">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+                            <button class="nav-btn nav-btn-right" onclick="scrollCarousel(1)">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+
+                            <div class="infinite-track px-2" id="track">
+                                <!-- Card 1 -->
+                                <div class="card-item p-2">
+                                    <div class="player-card">
+                                        <img src="./img-2/modelo-masc-1.jpg"
+                                            alt="Camisa Retrô Corinthians 1990 | Kalunga">
+                                        <div class="card-overlay">
+                                            <p class="text-uppercase mb-0 text-white">Camisa</p>
+                                            <p class="fw-bold text-uppercase mb-0 text-white text-carrossel">Corinthians Retrô 1990</p>
+                                            <p class="text-uppercase mb-3 text-white">Modelo Masculino</p>
+                                            <a href="https://www.kalunga.com.br/busca/1?q=692325-692326-692323-692324-692322"
+                                                target="_top" class="btn btn-buy w-100 py-2">COMPRAR AGORA</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2 -->
+                                <div class="card-item p-2">
+                                    <div class="player-card">
+                                        <img src="./img-2/modelo-fem-2.jpg" alt="Camisa Retrô Corinthians 1990 | Kalunga">
+                                        <div class="card-overlay">
+                                            <p class="text-uppercase mb-0 text-white">Camisa</p>
+                                            <p class="fw-bold text-uppercase mb-0 text-white text-carrossel">Corinthians Retrô 1990</p>
+                                            <p class="text-uppercase mb-3 text-white">Modelo Feminino</p>
+                                            <a href="https://www.kalunga.com.br/busca/1?q=692340-692341-692342-692343" target="_top"
+                                                class="btn btn-buy w-100 py-2">COMPRAR AGORA</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 3 -->
+                                <div class="card-item p-2">
+                                    <div class="player-card">
+                                        <img src="./img-2/modelo-inf-3.jpg" alt="Camisa Retrô Corinthians 1990 | Kalunga">
+                                        <div class="card-overlay">
+                                            <p class="text-uppercase mb-0 text-white">Camisa</p>
+                                            <p class="fw-bold text-uppercase mb-0 text-white text-carrossel">Corinthians Retrô 1990</p>
+                                            <p class="text-uppercase mb-3 text-white">Modelo Infantil</p>
+                                            <a href="https://www.kalunga.com.br/busca/1?q=692344-692345-692346-692347-692348-692349"
+                                                target="_top" class="btn btn-buy w-100 py-2">COMPRAR AGORA</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 4 -->
+                                <div class="card-item p-2">
+                                    <div class="player-card">
+                                        <img src="./img-2/modelo-plus-4.jpg"
+                                            alt="Camisa Retrô Corinthians 1990 | Kalunga">
+                                        <div class="card-overlay">
+                                            <p class="text-uppercase mb-0 text-white">Camisa</p>
+                                            <p class="fw-bold text-uppercase mb-0 text-white text-carrossel">Corinthians Retrô 1990</p>
+                                            <p class="text-uppercase mb-3 text-white">Modelo Plus Size</p>
+                                            <a href="https://www.kalunga.com.br/busca/1?q=692332-692333-692334" target="_top"
+                                                class="btn btn-buy w-100 py-2">COMPRAR AGORA</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 5 -->
+                                <div class="card-item p-2">
+                                    <div class="player-card">
+                                        <img src="./img-2/modelo-c10-5.jpg" alt="Camisa Retrô Corinthians 1990 | Kalunga">
+                                        <div class="card-overlay">
+                                            <p class="text-uppercase mb-0 text-white">Camisa</p>
+                                            <p class="fw-bold text-uppercase mb-0 text-white text-carrossel">Corinthians Retrô 1990</p>
+                                            <p class="text-uppercase mb-3 text-white">Modelo Camisa 10</p>
+                                            <a href="https://www.kalunga.com.br/busca/1?q=692327-692328-692329-692330-692331" target="_top"
+                                                class="btn btn-buy w-100 py-2">COMPRAR AGORA</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 6 -->
+                                <div class="card-item p-2">
+                                    <div class="player-card">
+                                        <img src="./img-2/modelo-longo-6.gif"
+                                            alt="Camisa Retrô Corinthians 1990 | Kalunga">
+                                        <div class="card-overlay">
+                                            <p class="text-uppercase mb-0 text-white">Camisa</p>
+                                            <p class="fw-bold text-uppercase mb-0 text-white text-carrossel">Corinthians Retrô 1990</p>
+                                            <p class="text-uppercase mb-3 text-white">Modelo Manga Longa</p>
+                                            <a href="https://www.kalunga.com.br/busca/1?q=692335-692336-692337-692338-692339" target="_top"
+                                                class="btn btn-buy w-100 py-2">COMPRAR AGORA</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <script>
+        const track = document.getElementById('track');
+        let cardWidth = 0;
+        let originalItemsCount = 0;
+
+        function initInfiniteCarousel() {
+            const originalCards = Array.from(track.querySelectorAll('.card-item'));
+            originalItemsCount = originalCards.length;
+            if (originalItemsCount === 0) return;
+
+            const firstCard = originalCards[0];
+
+            // Clona os elementos antes e depois do bloco central
+            originalCards.forEach(card => {
+                track.insertBefore(card.cloneNode(true), firstCard);
+                track.appendChild(card.cloneNode(true));
+            });
+
+            cardWidth = firstCard.offsetWidth;
+
+            // Posiciona no início do bloco do meio
+            track.style.scrollBehavior = 'auto';
+            track.scrollLeft = originalItemsCount * cardWidth;
+        }
+
+        window.addEventListener('DOMContentLoaded', initInfiniteCarousel);
+
+        window.addEventListener('resize', () => {
+            const firstCard = track.querySelector('.card-item');
+            if (firstCard) {
+                cardWidth = firstCard.offsetWidth;
+            }
+        });
+
+        // Função para as setas de navegação
+        function scrollCarousel(direction) {
+            if (!cardWidth) {
+                const firstCard = track.querySelector('.card-item');
+                cardWidth = firstCard ? firstCard.offsetWidth : 300;
+            }
+
+            const totalWidth = originalItemsCount * cardWidth;
+
+            // Limite Esquerda: Se estiver na borda do primeiro bloco, pula instantaneamente para o bloco central
+            if (direction === -1 && track.scrollLeft <= cardWidth) {
+                track.style.scrollBehavior = 'auto';
+                track.scrollLeft += totalWidth;
+            }
+            // Limite Direita: Se estiver na borda do último bloco, pula instantaneamente para o bloco central
+            else if (direction === 1 && track.scrollLeft >= totalWidth * 2 - cardWidth) {
+                track.style.scrollBehavior = 'auto';
+                track.scrollLeft -= totalWidth;
+            }
+
+            // Força um pequeno atraso para o navegador registrar a troca de posição antes de suavizar o clique
+            requestAnimationFrame(() => {
+                track.style.scrollBehavior = 'smooth';
+                track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+            });
+        }
+
+        let ultimaAltura = 0;
+
+        function enviarAltura() {
+
+            const altura = document.documentElement.scrollHeight;
+
+            if (altura !== ultimaAltura) {
+
+                ultimaAltura = altura;
+
+                window.parent.postMessage({
+                    type: 'resizeIframe',
+                    height: altura
+                }, '*');
+
+            }
+
+        }
+
+        window.addEventListener('load', enviarAltura);
+
+        const resizeObserver = new ResizeObserver(() => {
+            enviarAltura();
+        });
+
+        resizeObserver.observe(document.body);
+    </script>
+
+</body>
+
+</html>
+```[cite: 1]
